@@ -175,9 +175,9 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     company: "Badan Nasioanal Penanggulangan Bencana (BNPB)",
     summary: "Bertanggung jawab atas pengelolaan input data, pengawasan kualitas kerja tim entry, serta konsolidasi arsip data historis di Biro Perencanaan untuk mendukung pelaporan kepada pimpinan.",
     points: [
-      "Disini saya bertanggung jawab untuk mengontrol kerja tim saya untuk melakukan entry data agar tidak terjadi miss saat pengelompokan data.",
-      "Melakukan pengelompokan data data yang sudah tersebar menjadi 1 bagian untuk dilakukan report ke Kasubag terkait.",
-      "Saya dan tim bisa menyelesaikan pengelompokan data dari tahun 2002-2023 dalam waktu 4 bulan lebih cepat dari target awal yang seharusnya 6 bulan.",
+      "Mengawasi dan mengontrol proses entry data oleh tim untuk menjaga ketelitian serta mencegah kesalahan saat pengelompokan data.",
+      "Mengonsolidasikan data yang sebelumnya tersebar menjadi satu kesatuan arsip terstruktur untuk kebutuhan pelaporan kepada Kasubag terkait.",
+      "Menyelesaikan pengelompokan arsip data periode 2002–2023 bersama tim dalam waktu 4 bulan, lebih cepat dari target awal selama 6 bulan.",
     ],
   },
 ];
