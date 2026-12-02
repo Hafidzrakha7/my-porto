@@ -3,6 +3,7 @@ import { PROFILE } from '../data/portfolioData';
 
 const NAV_LINKS = [
   { name: 'Tentang', href: '#about' },
+  { name: 'Pengalaman', href: '#experience' },
   { name: 'Project', href: '#projects' },
   { name: 'Sertifikat', href: '#certificates' },
   { name: 'Keahlian', href: '#skills' },

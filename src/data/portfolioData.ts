@@ -22,6 +22,23 @@ export interface ProjectItem {
   githubUrl: string;
 }
 
+export interface ExperienceProduct {
+  name: string;
+  period: string;
+  work: { area: string; detail: string }[];
+}
+
+export interface ExperienceItem {
+  id: string;
+  period: string;
+  current?: boolean;
+  title: string;
+  company: string;
+  summary?: string;
+  points?: string[];
+  products?: ExperienceProduct[];
+}
+
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
 export const PROFILE = {
@@ -140,5 +157,55 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
     techStack: ["React", "TypeScript", "Search & Filter Engine", "Modular UI Architecture"],
     githubUrl: "https://github.com",
+  },
+];
+
+// ==========================================
+// RINGKASAN & DAFTAR PENGALAMAN (Edit di sini)
+// ==========================================
+export const EXPERIENCE_INTRO =
+  "Ringkasan pengalaman kerja, magang, proyek tim, maupun organisasi yang pernah saya jalani.";
+
+export const EXPERIENCE_DATA: ExperienceItem[] = [
+  {
+    id: "pengalaman-1",
+    period: "2026 sampai sekarang",
+    current: true,
+    title: "Posisi / Peran Anda 1 (Contoh: Backend / Fullstack Developer)",
+    company: "Nama Perusahaan / Organisasi / Instansi 1",
+    summary: "Deskripsi singkat tanggung jawab utama Anda pada peran ini.",
+    points: [
+      "Poin pencapaian atau tugas teknis pertama Anda.",
+      "Poin pencapaian atau tugas teknis kedua Anda.",
+      "Poin pencapaian atau kolaborasi tim ketiga Anda.",
+    ],
+  },
+  {
+    id: "pengalaman-2",
+    period: "2024 sampai 2025",
+    current: false,
+    title: "Posisi / Peran Anda 2 (Contoh: Software Engineer / Data Intern)",
+    company: "Nama Perusahaan / Bootcamp / Proyek 2",
+    summary: "Deskripsi singkat peran atau pengalaman kedua Anda (hapus blok 'products' di bawah jika tidak diperlukan).",
+    points: [
+      "Poin tugas atau teknologi yang digunakan pada pengalaman ini.",
+      "Hasil atau kontribusi nyata yang berhasil Anda selesaikan.",
+    ],
+    products: [
+      {
+        name: "Nama Sub-Proyek / Produk (Opsional)",
+        period: "Januari 2025 sampai Mei 2025",
+        work: [
+          {
+            area: "Frontend",
+            detail: "Contoh detail pengerjaan fitur antarmuka, komponen, dan integrasi state.",
+          },
+          {
+            area: "Backend",
+            detail: "Contoh detail perancangan API, validasi data, atau query database.",
+          },
+        ],
+      },
+    ],
   },
 ];

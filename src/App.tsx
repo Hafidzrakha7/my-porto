@@ -4,6 +4,7 @@ import 'lenis/dist/lenis.css';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutFacts } from './components/AboutFacts';
+import { ExperienceSection } from './components/ExperienceSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { CertificatesSection } from './components/CertificatesSection';
 import { SkillsSection } from './components/SkillsSection';
@@ -14,7 +15,7 @@ import { DynamicToast } from './components/DynamicToast';
 import { Starfield, LampLight } from './components/AmbientLayers';
 import type { CertificateItem } from './data/portfolioData';
 
-const SECTION_IDS = ['about', 'projects', 'certificates', 'skills', 'education', 'contact'];
+const SECTION_IDS = ['about', 'experience', 'projects', 'certificates', 'skills', 'education', 'contact'];
 
 export function App() {
   const [activeSection, setActiveSection] = useState<string>('about');
@@ -118,6 +119,7 @@ export function App() {
       {/* Main Content Container */}
       <main id="main" className="relative max-w-page mx-auto px-4 sm:px-6">
         <AboutFacts />
+        <ExperienceSection />
         <ProjectsSection onNotify={handleNotify} />
         <CertificatesSection
           onInspect={(cert) => setSelectedCertificate(cert)}
