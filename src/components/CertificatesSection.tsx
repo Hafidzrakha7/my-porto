@@ -49,9 +49,9 @@ export const CertificatesSection: React.FC<Props> = ({ onInspect, onNotify }) =>
       className="py-16 sm:py-24"
       intro={
         <>
-          Kelulusan kurikulum teknis resmi yang diterbitkan oleh{' '}
+          Kelas dan pelatihan resmi yang pernah saya ikuti dari{' '}
           <strong className="text-ink font-semibold">DQLab (UMN &amp; Xeratic)</strong> dan{' '}
-          <strong className="text-ink font-semibold">RevoU Coding Camp</strong>. Klik sertifikat untuk melihat detail HD.
+          <strong className="text-ink font-semibold">RevoU Coding Camp</strong>. Klik sertifikat untuk melihat gambar lebih jelas.
           <div role="group" aria-label="Filter sertifikat" className="flex flex-wrap gap-2 mt-6">
             {filters.map((f) => {
               const active = filter === f.key;
@@ -61,11 +61,10 @@ export const CertificatesSection: React.FC<Props> = ({ onInspect, onNotify }) =>
                   type="button"
                   onClick={() => setFilter(f.key)}
                   aria-pressed={active}
-                  className={`min-h-10 px-4 rounded-full border text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
-                    active
+                  className={`min-h-10 px-4 rounded-full border text-xs sm:text-sm font-medium transition-colors cursor-pointer ${active
                       ? 'border-accent bg-accent text-on-accent'
                       : 'border-ink/15 text-muted hover:text-ink hover:border-ink/40'
-                  }`}
+                    }`}
                 >
                   {f.label} <span className={`tabular ${active ? 'opacity-70' : ''}`}>({f.count})</span>
                 </button>

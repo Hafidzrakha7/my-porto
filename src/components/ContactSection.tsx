@@ -53,7 +53,7 @@ export const ContactSection: React.FC<Props> = ({ onNotify }) => {
 
             <Reveal delay={120}>
               <p className="mt-5 max-w-md text-ink/85 leading-relaxed">
-                Untuk peluang magang, posisi junior developer, atau diskusi tentang salah satu project di atas, silakan hubungi melalui email berikut.
+                Jika ada kebutuhan magang, posisi junior developer, atau ingin berdiskusi soal salah satu project di atas, silakan hubungi saya lewat email berikut.
               </p>
               <button
                 type="button"

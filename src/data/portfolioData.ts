@@ -44,14 +44,14 @@ const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+
 export const PROFILE = {
   name: "Hafidz Muhammad Rakha Shidqi",
   shortName: "Hafidz",
-  title: "Software Engineer & Data Science Enthusiast",
-  status: "Tersedia untuk Magang / Junior Roles",
+  title: "Mahasiswa Teknik Informatika & Web Developer",
+  status: "Terbuka untuk Magang / Junior Developer",
   location: "Indonesia",
   email: "hafidzrakha17@gmail.com",
   github: "https://github.com/rakha69",
   linkedin: "https://linkedin.com",
   avatar: asset("profile.jpg"),
-  bio: "Mendalami rekayasa perangkat lunak dan analisis data. Berpengalaman membedah alur logika backend, manipulasi dataframe dengan Python & Pandas, query database relasional SQL, serta komputasi statistik menggunakan R.",
+  bio: "Mahasiswa Teknik Informatika yang terbiasa membuat website, merapikan data dengan Python, SQL, dan R, serta sedang belajar Golang untuk pengembangan sisi server.",
 };
 
 export const CERTIFICATES: CertificateItem[] = [
@@ -63,8 +63,8 @@ export const CERTIFICATES: CertificateItem[] = [
     code: "CCSE-080626-01-1-00078",
     category: "Software Engineering",
     image: asset("certificates/revou_se.png"),
-    skills: ["Software Engineering Fundamentals", "Web Architecture", "Logic & Problem Solving", "Git Workflow"],
-    description: "Program intensif fundamental software engineering di RevoU: memahami flow arsitektur aplikasi, best practice penulisan kode terstruktur, dan pemahaman logic sebelum implementasi sistem.",
+    skills: ["Dasar Pemrograman Web", "Alur Aplikasi", "Pemecahan Masalah", "Git"],
+    description: "Kelas pengenalan pembuatan perangkat lunak di RevoU, membahas cara merancang alur aplikasi web dan menulis kode yang rapi sebelum masuk ke tahap pembuatan.",
   },
   {
     id: "dqlab-py",
@@ -74,8 +74,8 @@ export const CERTIFICATES: CertificateItem[] = [
     code: "#DQLABINTP1VHSMVK",
     category: "Data Science",
     image: asset("certificates/dqlab_python.png"),
-    skills: ["Python Scripting", "Data Structures", "Pandas & NumPy", "Data Cleaning"],
-    description: "Kurikulum penguasaan dasar Python untuk data science: struktur data (list, tuple, dict), manipulasi dataframe, pembersihan missing value, dan penyiapan data untuk analisis kuantitatif.",
+    skills: ["Python Dasar", "Pengolahan Tabel", "Pandas & NumPy", "Merapikan Data"],
+    description: "Pelatihan dasar bahasa Python untuk mengolah data, mulai dari mengenal tipe data, merapikan data yang kosong, hingga menyiapkan tabel siap pakai.",
   },
   {
     id: "dqlab-sql",
@@ -85,8 +85,8 @@ export const CERTIFICATES: CertificateItem[] = [
     code: "#DQLABSQLT1CMNSHP",
     category: "Data Science",
     image: asset("certificates/dqlab_sql.png"),
-    skills: ["SQL Relational DB", "SELECT Statements", "WHERE Filtering", "Aggregate Functions"],
-    description: "Penguasaan query database relasional: filtering data kondisional, penggunaan fungsi agregat (COUNT, SUM, AVG), pengelompokan GROUP BY, dan ekstraksi data analitik.",
+    skills: ["SQL Dasar", "Perintah SELECT", "Filter Data", "Perhitungan Data"],
+    description: "Belajar mengambil dan menyaring data dari database menggunakan perintah SQL, termasuk mengelompokkan data dan membuat ringkasan angka.",
   },
   {
     id: "dqlab-r",
@@ -96,8 +96,8 @@ export const CERTIFICATES: CertificateItem[] = [
     code: "#DQLABINTR1OVPHKA",
     category: "Data Science",
     image: asset("certificates/dqlab_r.png"),
-    skills: ["R Programming", "Vector & Matrix", "Dataframe Operations", "Exploratory Analysis"],
-    description: "Pemrograman R untuk eksplorasi data: pembuatan objek vektor, manipulasi data frame, dan visualisasi distribusi data statistik.",
+    skills: ["Bahasa R", "Olah Data", "Grafik Sederhana", "Pembacaan Data"],
+    description: "Pengenalan bahasa R untuk mengolah data berbentuk tabel serta membuat tampilan grafik agar pola data lebih mudah dibaca.",
   },
   {
     id: "dqlab-freeclass",
@@ -107,8 +107,8 @@ export const CERTIFICATES: CertificateItem[] = [
     code: "#DQLABFREECLASS01QERDSS",
     category: "Data Science",
     image: asset("certificates/dqlab_freeclass.png"),
-    skills: ["Data Pipeline Overview", "Data Lifecycle", "Business Problem Formulation"],
-    description: "Fondasi siklus proyek data science: perumusan kebutuhan bisnis, tahapan pengumpulan data mentah, eksplorasi awal (EDA), hingga penyampaian insight berbasis data.",
+    skills: ["Alur Kerja Data", "Pengumpulan Data", "Membaca Kebutuhan Data"],
+    description: "Kelas pengantar cara kerja pengolahan data dari awal, mulai dari memahami masalah, mengumpulkan data mentah, sampai menyajikannya menjadi informasi.",
   },
 ];
 
@@ -117,46 +117,46 @@ export const PROJECTS_DATA: ProjectItem[] = [
     id: "projectnasidarurat",
     name: "Project Nasi Darurat",
     repoName: "projectnasidarurat",
-    category: "Food Logistics & Emergency Relief Platform",
-    description: "Platform tanggap darurat untuk koordinasi pendataan, permintaan, dan distribusi bantuan pangan siap saji secara terorganisir bagi masyarakat terdampak musibah.",
+    category: "Website Bantuan Sosial",
+    description: "Website untuk membantu warga mengajukan bantuan kebutuhan pokok, memantau status permintaan, dan mengecek kontak relawan resmi secara aman.",
     image: asset("projects/nasidarurat.jpg"),
     highlights: [
-      "Manajemen alur pelaporan kebutuhan logistik pangan secara real-time",
-      "Pencatatan data penerima manfaat dan pelacakan status distribusi",
-      "Struktur database relasional untuk transparansi penyaluran bantuan",
+      "Formulir pengajuan bantuan makanan, sembako, dan kebutuhan mendesak",
+      "Fitur cek status permintaan berdasarkan ID agar proses penyaluran jelas",
+      "Menu verifikasi nomor WhatsApp, rekening, dan akun relawan resmi",
     ],
-    techStack: ["Fullstack Web", "Backend API", "PostgreSQL / Relational DB", "Git Workflow"],
-    githubUrl: "https://github.com",
+    techStack: ["Web Fullstack", "API Server", "Database", "Git"],
+    githubUrl: "https://github.com/rakha69",
   },
   {
     id: "pawpie",
     name: "Pawpie",
     repoName: "pawpie",
-    category: "Pet Care & Grooming Spa Ecosystem",
-    description: "Platform terintegrasi untuk reservasi grooming salon, live tracking proses perawatan hewan, dan katalog petshop generasi baru.",
+    category: "Website Petshop & Grooming",
+    description: "Website untuk memesan jadwal perawatan hewan peliharaan tanpa antre, memantau progres grooming secara langsung, dan berbelanja kebutuhan anabul.",
     image: asset("projects/pawpie.jpg"),
     highlights: [
-      "Sistem reservasi slot grooming spa anti antri dengan estimasi waktu",
-      "Fitur Live Tracker aktif untuk memantau proses perawatan anabul",
-      "Katalog petshop terintegrasi dengan rekomendasi nutrisi",
+      "Pemesanan jadwal grooming dengan pilihan waktu agar tidak bentrok",
+      "Pantauan langsung progres hewan yang sedang dirawat di salon",
+      "Halaman belanja makanan dan camilan hewan dalam satu website",
     ],
-    techStack: ["Fullstack Web", "Component Architecture", "Tailwind CSS", "Data Management"],
-    githubUrl: "https://github.com",
+    techStack: ["Web Fullstack", "Tailwind CSS", "Komponen UI", "Kelola Data"],
+    githubUrl: "https://github.com/rakha69",
   },
   {
     id: "findit",
     name: "FindIt",
     repoName: "findit",
-    category: "Campus Lost & Found Community System",
-    description: "Platform kolaboratif sivitas akademika untuk melaporkan barang hilang, mengamankan barang temuan, dan memverifikasi bukti kepemilikan terpadu.",
+    category: "Website Barang Hilang Kampus",
+    description: "Website untuk mahasiswa melaporkan barang hilang atau temuan di area kampus, lengkap dengan titik posko penitipan dan pemeriksaan bukti kepemilikan.",
     image: asset("projects/findit.jpg"),
     highlights: [
-      "Sistem pelaporan barang hilang & temuan dengan detail posko penitipan & satpam",
-      "Pencarian terarah berdasarkan kategori, titik lokasi kampus, dan ciri fisik",
-      "Alur verifikasi klaim kepemilikan aman sebelum serah terima resmi",
+      "Pencarian barang berdasarkan nama barang dan lokasi temuan di kampus",
+      "Informasi posko keamanan, lokasi serah terima, dan kontak petugas jaga",
+      "Alur pencocokan identitas agar barang kembali ke pemilik yang tepat",
     ],
-    techStack: ["React", "TypeScript", "Search & Filter Engine", "Modular UI Architecture"],
-    githubUrl: "https://github.com",
+    techStack: ["React", "TypeScript", "Pencarian & Filter", "Tampilan Web"],
+    githubUrl: "https://github.com/rakha69",
   },
 ];
 
@@ -164,20 +164,20 @@ export const PROJECTS_DATA: ProjectItem[] = [
 // RINGKASAN & DAFTAR PENGALAMAN (Edit di sini)
 // ==========================================
 export const EXPERIENCE_INTRO =
-  "Ringkasan pengalaman kerja, magang, proyek tim, maupun organisasi yang pernah saya jalani.";
+  "Pengalaman kerja dan keterlibatan tim yang pernah saya jalani.";
 
 export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
     id: "pengalaman-1",
-    period: "2022-2024",
+    period: "2022–2024",
     current: true,
     title: "Staff Admin Data Entry",
-    company: "Badan Nasioanal Penanggulangan Bencana (BNPB)",
-    summary: "Bertanggung jawab atas pengelolaan input data, pengawasan kualitas kerja tim entry, serta konsolidasi arsip data historis di Biro Perencanaan untuk mendukung pelaporan kepada pimpinan.",
+    company: "Badan Nasional Penanggulangan Bencana (BNPB)",
+    summary: "Bertanggung jawab atas penginputan data, pengecekan kerja tim entry, serta perapian arsip data di bagian Biro Perencanaan untuk bahan laporan pimpinan.",
     points: [
-      "Mengawasi dan mengontrol proses entry data oleh tim untuk menjaga ketelitian serta mencegah kesalahan saat pengelompokan data.",
-      "Mengonsolidasikan data yang sebelumnya tersebar menjadi satu kesatuan arsip terstruktur untuk kebutuhan pelaporan kepada Kasubag terkait.",
-      "Menyelesaikan pengelompokan arsip data periode 2002–2023 bersama tim dalam waktu 4 bulan, lebih cepat dari target awal selama 6 bulan.",
+      "Mengawasi dan memeriksa proses penginputan data oleh tim agar tetap teliti dan tidak salah kelompok.",
+      "Mengumpulkan dan menyatukan data yang sebelumnya terpisah menjadi satu arsip rapi untuk dilaporkan ke Kasubag terkait.",
+      "Menyelesaikan perapian arsip data tahun 2002–2023 bersama tim dalam 4 bulan, lebih cepat dari target awal 6 bulan.",
     ],
   },
 ];

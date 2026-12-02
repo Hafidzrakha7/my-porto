@@ -4,19 +4,15 @@ import { Reveal } from './Reveal';
 const FACTS = [
   {
     label: 'Sekarang',
-    value: 'Mahasiswa Semester 5 Teknik Informatika, Universitas Pamulang',
+    value: 'Mahasiswa Semester 5 Teknik Informatika, Universitas Pamulang.',
   },
   {
-    label: 'Fokus Belajar',
-    value: 'Mendalami bahasa Golang untuk arsitektur backend yang scalable',
+    label: 'Kegiatan',
+    value: 'Saat ini bekerja sebagai Freelance Developer di sela kuliah sambil mengerjakan beberapa project kampus.',
   },
   {
-    label: 'Akreditasi',
-    value: '5 sertifikasi resmi: RevoU Coding Camp & DQLab (Python, SQL, R)',
-  },
-  {
-    label: 'Stack utama',
-    value: 'React, TypeScript, Tailwind CSS, Python, SQL, R, Golang',
+    label: 'Teknologi Utama',
+    value: 'React, TypeScript, Tailwind CSS, Python, SQL, R, dan sedang belajar Golang.',
   },
 ];
 
@@ -24,7 +20,7 @@ export const AboutFacts: React.FC = () => {
   return (
     <dl
       aria-label="Ringkasan"
-      className="relative grid gap-x-10 gap-y-6 pb-16 sm:pb-24 sm:grid-cols-2 lg:grid-cols-4"
+      className="relative grid gap-x-10 gap-y-6 pb-16 sm:pb-24 sm:grid-cols-2 lg:grid-cols-3"
     >
       {FACTS.map((fact, idx) => (
         <Reveal key={fact.label} delay={idx * 90} className="fact-line">

@@ -161,7 +161,7 @@ export const HeroSection: React.FC = () => {
         className="intro mt-6 text-base sm:text-lg leading-relaxed text-ink/90 max-w-lg"
         style={{ '--d': '280ms' } as React.CSSProperties}
       >
-        Membangun aplikasi web dengan React & TypeScript, terakreditasi Software Engineering & Data Science (Python, SQL, R), dan kini mendalami Golang untuk arsitektur backend.
+        Saya membuat website dengan React dan TypeScript, memiliki dasar pengolahan data menggunakan Python, SQL, dan R, serta sedang belajar Golang untuk pengembangan sisi server.
       </p>
       <div
         className="intro mt-8 flex flex-wrap items-center gap-3"
@@ -234,9 +234,9 @@ export const HeroSection: React.FC = () => {
                 }}
                 className="opacity-0 invisible will-change-[transform,opacity]"
               >
-                <p className="text-sm font-semibold text-accent">Fokus teknis</p>
+                <p className="text-sm font-semibold text-accent">Yang biasa dikerjakan</p>
                 <h2 className="mt-2 font-display font-extrabold tracking-[-0.03em] leading-[1.02] text-[clamp(2.25rem,4.4vw,4rem)] text-ink">
-                  Web, Data & Backend
+                  Website, Data &amp; Server
                 </h2>
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {HERO_STACK.map((tech) => (
@@ -271,10 +271,10 @@ export const HeroSection: React.FC = () => {
                   </div>
                 </div>
                 <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.02] text-[clamp(2.1rem,4vw,3.5rem)] text-ink">
-                  Antarmuka web, data analitik, dan backend Golang.
+                  Tampilan website, olah data, hingga sistem di belakangnya.
                 </h2>
                 <p className="mt-5 text-ink/85 leading-relaxed">
-                  Lulus kurikulum RevoU Coding Camp & DQLab, membangun sistem web nyata seperti Nasi Darurat, Pawpie, dan FindIt.
+                  Berawal dari kelas di RevoU dan DQLab, hingga membangun beberapa website nyata seperti Nasi Darurat, Pawpie, dan FindIt.
                 </p>
                 <a
                   href="#projects"
@@ -290,7 +290,7 @@ export const HeroSection: React.FC = () => {
               ref={hintRef}
               className="absolute bottom-6 left-4 right-40 sm:left-6 sm:right-auto text-sm text-muted"
             >
-              Scroll untuk eksplorasi. <span className="hidden sm:inline">Klik layar untuk memberi energi.</span>
+              Scroll ke bawah untuk melihat lebih lanjut.
             </p>
           </div>
 
