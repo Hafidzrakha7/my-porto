@@ -1,4 +1,6 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutFacts } from './components/AboutFacts';
@@ -18,6 +20,7 @@ export function App() {
   const [activeSection, setActiveSection] = useState<string>('about');
   const [selectedCertificate, setSelectedCertificate] = useState<CertificateItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   const handleNotify = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -26,27 +29,72 @@ export function App() {
     }, 2500);
   }, []);
 
+  // Lenis inertial smooth scrolling + top progress indicator
   useEffect(() => {
+    const lenis = new Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      autoRaf: true,
+      anchors: {
+        offset: -84,
+      },
+      prevent: (node) => !!node.closest('dialog'),
+    });
+
+    lenis.on('scroll', ({ progress }: { progress: number }) => {
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+      }
+    });
+
+    return () => {
+      lenis.destroy();
+    };
+  }, []);
+
+  // Scroll spy (cached section offsets on resize)
+  useEffect(() => {
+    let offsets: { id: string; top: number }[] = [];
+
+    const measure = () => {
+      offsets = SECTION_IDS.map((id) => {
+        const el = document.getElementById(id);
+        return { id, top: el ? el.offsetTop : 0 };
+      });
+    };
+
     const handleScroll = () => {
       const scrollPos = window.scrollY + 240;
-
-      for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
-        const id = SECTION_IDS[i];
-        const el = document.getElementById(id);
-        if (el && scrollPos >= el.offsetTop) {
+      for (let i = offsets.length - 1; i >= 0; i--) {
+        if (scrollPos >= offsets[i].top) {
+          const id = offsets[i].id;
           setActiveSection(id === 'education' ? 'skills' : id);
           break;
         }
       }
     };
 
+    measure();
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', measure);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', measure);
+    };
   }, []);
 
   return (
     <div className="min-h-screen overflow-x-clip bg-paper text-ink">
+      {/* Hairline Smooth Scroll Progress Indicator */}
+      <div
+        ref={progressBarRef}
+        aria-hidden="true"
+        className="fixed top-0 inset-x-0 z-[60] h-[2px] origin-left bg-accent/85 pointer-events-none will-change-transform"
+        style={{ transform: 'scaleX(0)' }}
+      />
+
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-ink focus:text-paper focus:px-5 focus:py-3"

@@ -40,28 +40,42 @@ export const Starfield: React.FC = () => {
   useEffect(() => {
     if (!tiles.length) return;
     let raf = 0;
+    let heroBottomOffset = 0;
+    let viewportH = window.innerHeight || 1;
+
+    const measure = () => {
+      viewportH = window.innerHeight || 1;
+      const hero = document.getElementById('about');
+      heroBottomOffset = hero ? hero.offsetTop + hero.offsetHeight : viewportH;
+    };
 
     const update = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const y = window.scrollY;
-        layerRefs.current.forEach((el, idx) => {
+        for (let i = 0; i < layerRefs.current.length; i++) {
+          const el = layerRefs.current[i];
           if (el) {
-            el.style.transform = `translate3d(0, ${-((y * LAYERS[idx].speed) % TILE_SIZE)}px, 0)`;
+            el.style.transform = `translate3d(0, ${-((y * LAYERS[i].speed) % TILE_SIZE)}px, 0)`;
           }
-        });
-        const hero = document.getElementById('about');
-        const bottom = hero ? hero.getBoundingClientRect().bottom : 0;
+        }
         if (containerRef.current) {
-          const opacity = Math.min(1, Math.max(0, 1.15 - bottom / window.innerHeight));
+          const bottom = heroBottomOffset - y;
+          const opacity = Math.min(1, Math.max(0, 1.15 - bottom / viewportH));
           containerRef.current.style.opacity = String(opacity);
         }
       });
     };
 
+    const onResize = () => {
+      measure();
+      update();
+    };
+
+    measure();
     update();
     window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    window.addEventListener('resize', onResize);
 
     let timer = 0;
     const scheduleStar = () => {
@@ -76,7 +90,7 @@ export const Starfield: React.FC = () => {
       cancelAnimationFrame(raf);
       window.clearTimeout(timer);
       window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      window.removeEventListener('resize', onResize);
     };
   }, [tiles]);
 
@@ -86,7 +100,7 @@ export const Starfield: React.FC = () => {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-0"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-0 will-change-[opacity]"
     >
       {tiles.map((tile, idx) => (
         <div

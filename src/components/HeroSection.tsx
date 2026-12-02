@@ -22,6 +22,7 @@ export const HeroSection: React.FC = () => {
 
   const sectionRef = useRef<HTMLElement>(null);
   const progressRef = useRef(0);
+  const velocityRef = useRef(0);
   const pulseRef = useRef(-1e9);
   const beatsRef = useRef<(HTMLDivElement | null)[]>([]);
   const hintRef = useRef<HTMLParagraphElement>(null);
@@ -44,46 +45,91 @@ export const HeroSection: React.FC = () => {
     const el = sectionRef.current;
     if (!isDesktopScene || !el) return;
 
+    let heroTop = el.offsetTop;
+    let heroHeight = el.offsetHeight;
+    let winH = window.innerHeight || 1;
+    let lastY = window.scrollY;
+    let targetTotal = 0;
+    let currentTotal = 0;
     let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const rect = el.getBoundingClientRect();
-        const scrollRange = rect.height - window.innerHeight;
-        const p1 = scrollRange > 0 ? clamp01(-rect.top / scrollRange) : 0;
-        const p2 = clamp01((-rect.top - scrollRange) / window.innerHeight);
-        const total = p1 + p2;
-        progressRef.current = total;
 
-        const opacities = [
-          1 - clamp01((total - 0.08) / 0.14),
-          windowFade(total, 0.24, 0.31, 0.48, 0.55),
-          windowFade(total, 0.6, 0.67, 1.02, 1.2),
-        ];
-
-        beatsRef.current.forEach((beat, idx) => {
-          if (!beat) return;
-          const op = opacities[idx];
-          beat.style.opacity = String(op);
-          beat.style.transform = `translate3d(0, ${(1 - op) * 24}px, 0)`;
-          beat.style.visibility = op < 0.02 ? 'hidden' : 'visible';
-        });
-
-        if (hintRef.current) {
-          hintRef.current.style.opacity = String(opacities[0]);
-          hintRef.current.style.visibility = opacities[0] < 0.02 ? 'hidden' : 'visible';
-        }
-      });
+    const measure = () => {
+      heroTop = el.offsetTop;
+      heroHeight = el.offsetHeight;
+      winH = window.innerHeight || 1;
     };
 
-    onScroll();
+    const computeTarget = () => {
+      const y = window.scrollY;
+      velocityRef.current = y - lastY;
+      lastY = y;
+
+      const top = heroTop - y;
+      const scrollRange = heroHeight - winH;
+      const p1 = scrollRange > 0 ? clamp01(-top / scrollRange) : 0;
+      const p2 = clamp01((-top - scrollRange) / winH);
+      targetTotal = p1 + p2;
+      progressRef.current = targetTotal;
+    };
+
+    const tick = () => {
+      const diff = targetTotal - currentTotal;
+      if (Math.abs(diff) > 0.0004) {
+        currentTotal += diff * 0.16;
+      } else {
+        currentTotal = targetTotal;
+      }
+
+      const opacities = [
+        1 - clamp01((currentTotal - 0.08) / 0.14),
+        windowFade(currentTotal, 0.24, 0.31, 0.48, 0.55),
+        windowFade(currentTotal, 0.6, 0.67, 1.02, 1.2),
+      ];
+
+      for (let idx = 0; idx < beatsRef.current.length; idx++) {
+        const beat = beatsRef.current[idx];
+        if (!beat) continue;
+        const op = opacities[idx];
+        beat.style.opacity = String(op);
+        beat.style.transform = `translate3d(0, ${(1 - op) * 24}px, 0)`;
+        beat.style.visibility = op < 0.02 ? 'hidden' : 'visible';
+      }
+
+      if (hintRef.current) {
+        hintRef.current.style.opacity = String(opacities[0]);
+        hintRef.current.style.visibility = opacities[0] < 0.02 ? 'hidden' : 'visible';
+      }
+
+      if (Math.abs(diff) > 0.0004) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = 0;
+      }
+    };
+
+    const onScroll = () => {
+      computeTarget();
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    const onResize = () => {
+      measure();
+      computeTarget();
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    measure();
+    computeTarget();
+    currentTotal = targetTotal;
+    tick();
+
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    window.addEventListener('resize', onResize);
 
     return () => {
-      cancelAnimationFrame(raf);
+      if (raf) cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('resize', onResize);
     };
   }, [isDesktopScene]);
 
@@ -153,6 +199,7 @@ export const HeroSection: React.FC = () => {
           >
             <ParticleScene
               progressRef={progressRef}
+              velocityRef={velocityRef}
               pulseRef={pulseRef}
               paused={paused || !inView}
               onReady={handleReady}
@@ -173,7 +220,7 @@ export const HeroSection: React.FC = () => {
                 ref={(el) => {
                   beatsRef.current[0] = el;
                 }}
-                className="pointer-events-auto"
+                className="pointer-events-auto will-change-[transform,opacity]"
               >
                 {primaryContent}
               </div>
@@ -185,7 +232,7 @@ export const HeroSection: React.FC = () => {
                 ref={(el) => {
                   beatsRef.current[1] = el;
                 }}
-                className="opacity-0 invisible"
+                className="opacity-0 invisible will-change-[transform,opacity]"
               >
                 <p className="text-sm font-semibold text-accent">Fokus teknis</p>
                 <h2 className="mt-2 font-display font-extrabold tracking-[-0.03em] leading-[1.02] text-[clamp(2.25rem,4.4vw,4rem)] text-ink">
@@ -210,7 +257,7 @@ export const HeroSection: React.FC = () => {
                 ref={(el) => {
                   beatsRef.current[2] = el;
                 }}
-                className="pointer-events-auto opacity-0 invisible"
+                className="pointer-events-auto opacity-0 invisible will-change-[transform,opacity]"
               >
                 <div className="flex items-center gap-4 mb-5">
                   <img
