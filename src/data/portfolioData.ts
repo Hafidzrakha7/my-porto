@@ -171,41 +171,13 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     id: "pengalaman-1",
     period: "2026 sampai sekarang",
     current: true,
-    title: "Posisi / Peran Anda 1 (Contoh: Backend / Fullstack Developer)",
-    company: "Nama Perusahaan / Organisasi / Instansi 1",
-    summary: "Deskripsi singkat tanggung jawab utama Anda pada peran ini.",
+    title: "Staff Admin Data Entry",
+    company: "Badan Nasioanal Penanggulangan Bencana",
+    summary: "Saya melakukan input data di bagian biro perencanaan.",
     points: [
-      "Poin pencapaian atau tugas teknis pertama Anda.",
-      "Poin pencapaian atau tugas teknis kedua Anda.",
-      "Poin pencapaian atau kolaborasi tim ketiga Anda.",
-    ],
-  },
-  {
-    id: "pengalaman-2",
-    period: "2024 sampai 2025",
-    current: false,
-    title: "Posisi / Peran Anda 2 (Contoh: Software Engineer / Data Intern)",
-    company: "Nama Perusahaan / Bootcamp / Proyek 2",
-    summary: "Deskripsi singkat peran atau pengalaman kedua Anda (hapus blok 'products' di bawah jika tidak diperlukan).",
-    points: [
-      "Poin tugas atau teknologi yang digunakan pada pengalaman ini.",
-      "Hasil atau kontribusi nyata yang berhasil Anda selesaikan.",
-    ],
-    products: [
-      {
-        name: "Nama Sub-Proyek / Produk (Opsional)",
-        period: "Januari 2025 sampai Mei 2025",
-        work: [
-          {
-            area: "Frontend",
-            detail: "Contoh detail pengerjaan fitur antarmuka, komponen, dan integrasi state.",
-          },
-          {
-            area: "Backend",
-            detail: "Contoh detail perancangan API, validasi data, atau query database.",
-          },
-        ],
-      },
+      "Disini saya bertanggung jawab untuk mengontrol kerja tim saya untuk melakukan entry data agar tidak terjadi miss saat pengelompokan data.",
+      "Melakukan pengelompokan data data yang sudah tersebar menjadi 1 bagian untuk dilakukan report ke Kasubag terkait.",
+      "Saya dan tim bisa menyelesaikan pengelompokan data dari tahun 2002-2023 dalam waktu 4 bulan lebih cepat dari target awal yang seharusnya 6 bulan.",
     ],
   },
 ];
