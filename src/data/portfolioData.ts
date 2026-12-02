@@ -169,11 +169,11 @@ export const EXPERIENCE_INTRO =
 export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
     id: "pengalaman-1",
-    period: "2026 sampai sekarang",
+    period: "2022-2024",
     current: true,
     title: "Staff Admin Data Entry",
-    company: "Badan Nasioanal Penanggulangan Bencana",
-    summary: "Saya melakukan input data di bagian biro perencanaan.",
+    company: "Badan Nasioanal Penanggulangan Bencana (BNPB)",
+    summary: "Bertanggung jawab atas pengelolaan input data, pengawasan kualitas kerja tim entry, serta konsolidasi arsip data historis di Biro Perencanaan untuk mendukung pelaporan kepada pimpinan.",
     points: [
       "Disini saya bertanggung jawab untuk mengontrol kerja tim saya untuk melakukan entry data agar tidak terjadi miss saat pengelompokan data.",
       "Melakukan pengelompokan data data yang sudah tersebar menjadi 1 bagian untuk dilakukan report ke Kasubag terkait.",
