@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { PROFILE } from '../data/portfolioData';
 
 const NAV_LINKS = [
@@ -12,22 +12,16 @@ const NAV_LINKS = [
 
 interface Props {
   activeSection: string;
+  onNavigate: (sectionId: string) => void;
 }
 
-export const Navbar: React.FC<Props> = ({ activeSection }) => {
+export const Navbar: React.FC<Props> = ({ activeSection, onNavigate }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navGroupRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
+  const syncIndicator = useCallback(() => {
     const group = navGroupRef.current;
     const indicator = indicatorRef.current;
     if (!group || !indicator) return;
@@ -42,6 +36,26 @@ export const Navbar: React.FC<Props> = ({ activeSection }) => {
     }
   }, [activeSection]);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    syncIndicator();
+    window.addEventListener('resize', syncIndicator);
+    document.fonts?.ready.then(syncIndicator);
+    return () => window.removeEventListener('resize', syncIndicator);
+  }, [syncIndicator]);
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    onNavigate(href.slice(1));
+  };
+
   return (
     <header className="fixed top-0 inset-x-0 z-50 pt-4 sm:pt-5 pointer-events-none">
       <div className="max-w-page mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
@@ -55,6 +69,7 @@ export const Navbar: React.FC<Props> = ({ activeSection }) => {
         >
           <a
             href="#about"
+            onClick={(e) => handleLinkClick(e, '#about')}
             className="font-bold tracking-tight min-h-11 flex items-center pr-3 text-ink hover:text-accent transition-colors"
           >
             Hafidz
@@ -74,6 +89,7 @@ export const Navbar: React.FC<Props> = ({ activeSection }) => {
                 <a
                   key={item.href}
                   href={item.href}
+                  onClick={(e) => handleLinkClick(e, item.href)}
                   aria-current={isActive ? 'location' : undefined}
                   className={`relative px-3.5 min-h-11 flex items-center rounded-full text-sm font-medium transition-colors ${
                     isActive ? 'text-ink' : 'text-muted hover:text-ink'
@@ -111,7 +127,7 @@ export const Navbar: React.FC<Props> = ({ activeSection }) => {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(e) => handleLinkClick(e, item.href)}
                   className="flex items-center min-h-12 px-4 rounded-2xl text-xl font-semibold text-ink hover:bg-ink/5"
                 >
                   {item.name}

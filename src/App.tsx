@@ -22,6 +22,8 @@ export function App() {
   const [selectedCertificate, setSelectedCertificate] = useState<CertificateItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const lenisRef = useRef<Lenis | null>(null);
+  const navLockUntilRef = useRef<number>(0);
 
   const handleNotify = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -30,18 +32,34 @@ export function App() {
     }, 2500);
   }, []);
 
-  // Lenis inertial smooth scrolling + top progress indicator
+  const navigateToSection = useCallback((sectionId: string) => {
+    const target = document.getElementById(sectionId);
+    if (!target) return;
+
+    const mapped = sectionId === 'education' ? 'skills' : sectionId;
+    setActiveSection(mapped);
+    navLockUntilRef.current = performance.now() + 900;
+
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(sectionId === 'about' ? 0 : target, {
+        offset: sectionId === 'about' ? 0 : -84,
+      });
+    } else {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
+
+  // Lenis inertial smooth scrolling + top progress indicator + hash links
   useEffect(() => {
     const lenis = new Lenis({
       lerp: 0.085,
       smoothWheel: true,
       wheelMultiplier: 0.95,
       autoRaf: true,
-      anchors: {
-        offset: -84,
-      },
       prevent: (node) => !!node.closest('dialog'),
     });
+
+    lenisRef.current = lenis;
 
     lenis.on('scroll', ({ progress }: { progress: number }) => {
       if (progressBarRef.current) {
@@ -49,40 +67,88 @@ export function App() {
       }
     });
 
-    return () => {
-      lenis.destroy();
+    // Release manual nav lock immediately if user manually scrolls with wheel/touch
+    const releaseLock = () => {
+      navLockUntilRef.current = 0;
     };
-  }, []);
+    window.addEventListener('wheel', releaseLock, { passive: true });
+    window.addEventListener('touchstart', releaseLock, { passive: true });
 
-  // Scroll spy (cached section offsets on resize)
+    // Intercept any internal #anchor link (e.g. Hero "Lihat project", Footer "Kembali ke atas")
+    const onAnchorClick = (e: MouseEvent) => {
+      if (e.defaultPrevented) return;
+      const anchor = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!anchor) return;
+      const hash = anchor.getAttribute('href')?.slice(1);
+      if (!hash || !document.getElementById(hash)) return;
+      e.preventDefault();
+      navigateToSection(hash);
+    };
+    document.addEventListener('click', onAnchorClick);
+
+    return () => {
+      lenisRef.current = null;
+      lenis.destroy();
+      window.removeEventListener('wheel', releaseLock);
+      window.removeEventListener('touchstart', releaseLock);
+      document.removeEventListener('click', onAnchorClick);
+    };
+  }, [navigateToSection]);
+
+  // Accurate document-relative scroll spy (immune to <main className="relative"> offsetParent)
   useEffect(() => {
     let offsets: { id: string; top: number }[] = [];
 
     const measure = () => {
+      const scrollY = window.scrollY;
       offsets = SECTION_IDS.map((id) => {
         const el = document.getElementById(id);
-        return { id, top: el ? el.offsetTop : 0 };
+        return {
+          id,
+          top: el ? el.getBoundingClientRect().top + scrollY : 0,
+        };
       });
     };
 
     const handleScroll = () => {
-      const scrollPos = window.scrollY + 240;
+      if (performance.now() < navLockUntilRef.current) return;
+
+      const triggerY = window.scrollY + Math.min(260, window.innerHeight * 0.35);
+
+      // If near the very bottom of the page, highlight Contact cleanly
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        setActiveSection('contact');
+        return;
+      }
+
+      let current = 'about';
       for (let i = offsets.length - 1; i >= 0; i--) {
-        if (scrollPos >= offsets[i].top) {
-          const id = offsets[i].id;
-          setActiveSection(id === 'education' ? 'skills' : id);
+        if (triggerY >= offsets[i].top) {
+          current = offsets[i].id;
           break;
         }
       }
+      setActiveSection(current === 'education' ? 'skills' : current);
     };
 
     measure();
     handleScroll();
+
+    const ro = new ResizeObserver(() => {
+      measure();
+      handleScroll();
+    });
+    ro.observe(document.body);
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+
     return () => {
+      ro.disconnect();
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', measure);
+      window.removeEventListener('load', measure);
     };
   }, []);
 
@@ -111,7 +177,7 @@ export function App() {
       <DynamicToast message={toastMessage} onClose={() => setToastMessage(null)} />
 
       {/* Sticky Floating Navigation Header */}
-      <Navbar activeSection={activeSection} />
+      <Navbar activeSection={activeSection} onNavigate={navigateToSection} />
 
       {/* Scroll-Driven Interactive Hero */}
       <HeroSection />
