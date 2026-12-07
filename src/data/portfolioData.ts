@@ -48,7 +48,7 @@ export const PROFILE = {
   status: "Terbuka untuk Magang / Junior Developer",
   location: "Indonesia",
   email: "hafidzrakha17@gmail.com",
-  github: "https://github.com/rakha69",
+  github: "https://github.com/Hafidzrakha7",
   linkedin: "https://linkedin.com",
   avatar: asset("profile.jpg"),
   bio: "Mahasiswa Teknik Informatika yang terbiasa membuat website, merapikan data dengan Python, SQL, dan R, serta sedang belajar Golang untuk pengembangan sisi server.",
@@ -126,7 +126,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Menu verifikasi nomor WhatsApp, rekening, dan akun relawan resmi",
     ],
     techStack: ["Web Fullstack", "API Server", "Database", "Git"],
-    githubUrl: "https://github.com/rakha69",
+    githubUrl: "https://github.com/Hafidzrakha7/projectnasidarurat",
   },
   {
     id: "pawpie",
@@ -141,7 +141,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Halaman belanja makanan dan camilan hewan dalam satu website",
     ],
     techStack: ["Web Fullstack", "Tailwind CSS", "Komponen UI", "Kelola Data"],
-    githubUrl: "https://github.com/rakha69",
+    githubUrl: "https://github.com/Hafidzrakha7/Pawpie",
   },
   {
     id: "findit",
@@ -156,7 +156,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Alur pencocokan identitas agar barang kembali ke pemilik yang tepat",
     ],
     techStack: ["React", "TypeScript", "Pencarian & Filter", "Tampilan Web"],
-    githubUrl: "https://github.com/rakha69",
+    githubUrl: "https://github.com/Hafidzrakha7/Tugas-FindIt",
   },
 ];
 

@@ -97,7 +97,7 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({ project, onClose }) => {
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
-              href={`https://github.com/search?q=${project.repoName}`}
+              href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center min-h-12 px-6 rounded-full bg-accent text-on-accent font-semibold hover:bg-ink transition-colors"
