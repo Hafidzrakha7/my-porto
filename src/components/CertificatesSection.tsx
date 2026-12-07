@@ -49,9 +49,9 @@ export const CertificatesSection: React.FC<Props> = ({ onInspect, onNotify }) =>
       className="py-16 sm:py-24"
       intro={
         <>
-          Kelas dan pelatihan resmi yang pernah saya ikuti dari{' '}
-          <strong className="text-ink font-semibold">DQLab (UMN &amp; Xeratic)</strong> dan{' '}
-          <strong className="text-ink font-semibold">RevoU Coding Camp</strong>. Klik sertifikat untuk melihat gambar lebih jelas.
+          Pelatihan dan sertifikasi resmi yang pernah saya selesaikan dari{' '}
+          <strong className="text-ink font-semibold">DQLab (UMN &amp; Xeratic)</strong> serta{' '}
+          <strong className="text-ink font-semibold">RevoU Coding Camp</strong>. Klik sertifikat untuk melihat tampilan penuh.
           <div role="group" aria-label="Filter sertifikat" className="flex flex-wrap gap-2 mt-6">
             {filters.map((f) => {
               const active = filter === f.key;

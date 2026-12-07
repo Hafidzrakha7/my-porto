@@ -3,16 +3,16 @@ import { Reveal } from './Reveal';
 
 const FACTS = [
   {
-    label: 'Sekarang',
-    value: 'Mahasiswa Semester 5 Teknik Informatika, Universitas Pamulang.',
+    label: 'Saat Ini',
+    value: 'Mahasiswa S1 Teknik Informatika (Semester 5 menuju Semester 6), Universitas Pamulang.',
   },
   {
-    label: 'Kegiatan',
-    value: 'Saat ini bekerja sebagai Freelance Developer di sela kuliah sambil mengerjakan beberapa project kampus.',
+    label: 'Aktivitas',
+    value: 'Bekerja sebagai Freelance Developer di sela perkuliahan serta mengerjakan beberapa proyek kampus.',
   },
   {
     label: 'Teknologi Utama',
-    value: 'React, TypeScript, Tailwind CSS, Python, SQL, R, dan sedang belajar Golang.',
+    value: 'React, TypeScript, Tailwind CSS, Python, SQL, R, dan Golang.',
   },
 ];
 

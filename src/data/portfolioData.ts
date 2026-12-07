@@ -51,7 +51,7 @@ export const PROFILE = {
   github: "https://github.com/Hafidzrakha7",
   linkedin: "https://linkedin.com",
   avatar: asset("profile.jpg"),
-  bio: "Mahasiswa Teknik Informatika yang terbiasa membuat website, merapikan data dengan Python, SQL, dan R, serta sedang belajar Golang untuk pengembangan sisi server.",
+  bio: "Mahasiswa S1 Teknik Informatika (Semester 5 menuju Semester 6) yang berfokus pada pengembangan web, pengolahan data (Python, SQL, R), dan sedang mendalami Golang untuk backend.",
 };
 
 export const CERTIFICATES: CertificateItem[] = [
@@ -64,7 +64,7 @@ export const CERTIFICATES: CertificateItem[] = [
     category: "Software Engineering",
     image: asset("certificates/revou_se.png"),
     skills: ["Dasar Pemrograman Web", "Alur Aplikasi", "Pemecahan Masalah", "Git"],
-    description: "Kelas pengenalan pembuatan perangkat lunak di RevoU, membahas cara merancang alur aplikasi web dan menulis kode yang rapi sebelum masuk ke tahap pembuatan.",
+    description: "Pelatihan dasar rekayasa perangkat lunak di RevoU yang membahas perancangan alur aplikasi web serta praktik penulisan kode yang rapi sebelum masuk ke tahap pengembangan.",
   },
   {
     id: "dqlab-py",
@@ -74,8 +74,8 @@ export const CERTIFICATES: CertificateItem[] = [
     code: "#DQLABINTP1VHSMVK",
     category: "Data Science",
     image: asset("certificates/dqlab_python.png"),
-    skills: ["Python Dasar", "Pengolahan Tabel", "Pandas & NumPy", "Merapikan Data"],
-    description: "Pelatihan dasar bahasa Python untuk mengolah data, mulai dari mengenal tipe data, merapikan data yang kosong, hingga menyiapkan tabel siap pakai.",
+    skills: ["Python Dasar", "Pengolahan Tabel", "Pandas & NumPy", "Pembersihan Data"],
+    description: "Pelatihan dasar bahasa Python untuk pengolahan data, mulai dari pengenalan tipe data, pembersihan data kosong, hingga penyiapan tabel siap olah.",
   },
   {
     id: "dqlab-sql",
@@ -86,7 +86,7 @@ export const CERTIFICATES: CertificateItem[] = [
     category: "Data Science",
     image: asset("certificates/dqlab_sql.png"),
     skills: ["SQL Dasar", "Perintah SELECT", "Filter Data", "Perhitungan Data"],
-    description: "Belajar mengambil dan menyaring data dari database menggunakan perintah SQL, termasuk mengelompokkan data dan membuat ringkasan angka.",
+    description: "Pembelajaran pengambilan dan penyaringan data dari basis data relasional menggunakan perintah SQL, termasuk pengelompokan dan ringkasan angka.",
   },
   {
     id: "dqlab-r",
@@ -97,7 +97,7 @@ export const CERTIFICATES: CertificateItem[] = [
     category: "Data Science",
     image: asset("certificates/dqlab_r.png"),
     skills: ["Bahasa R", "Olah Data", "Grafik Sederhana", "Pembacaan Data"],
-    description: "Pengenalan bahasa R untuk mengolah data berbentuk tabel serta membuat tampilan grafik agar pola data lebih mudah dibaca.",
+    description: "Pengenalan bahasa R untuk mengolah data berbentuk tabel serta menyajikan visualisasi grafik agar pola data lebih mudah dipahami.",
   },
   {
     id: "dqlab-freeclass",
@@ -107,8 +107,8 @@ export const CERTIFICATES: CertificateItem[] = [
     code: "#DQLABFREECLASS01QERDSS",
     category: "Data Science",
     image: asset("certificates/dqlab_freeclass.png"),
-    skills: ["Alur Kerja Data", "Pengumpulan Data", "Membaca Kebutuhan Data"],
-    description: "Kelas pengantar cara kerja pengolahan data dari awal, mulai dari memahami masalah, mengumpulkan data mentah, sampai menyajikannya menjadi informasi.",
+    skills: ["Alur Kerja Data", "Pengumpulan Data", "Analisis Kebutuhan Data"],
+    description: "Kelas pengantar alur kerja pengolahan data, mulai dari memahami kebutuhan masalah, mengumpulkan data mentah, hingga menyajikannya menjadi informasi.",
   },
 ];
 
@@ -117,13 +117,13 @@ export const PROJECTS_DATA: ProjectItem[] = [
     id: "projectnasidarurat",
     name: "Project Nasi Darurat",
     repoName: "projectnasidarurat",
-    category: "Website Bantuan Sosial",
-    description: "Website untuk membantu warga mengajukan bantuan kebutuhan pokok, memantau status permintaan, dan mengecek kontak relawan resmi secara aman.",
+    category: "Aplikasi Layanan Bantuan Sosial",
+    description: "Aplikasi web untuk membantu warga mengajukan permohonan bantuan kebutuhan pokok, memantau status pengajuan, serta memverifikasi kontak relawan resmi.",
     image: asset("projects/nasidarurat.jpg"),
     highlights: [
-      "Formulir pengajuan bantuan makanan, sembako, dan kebutuhan mendesak",
-      "Fitur cek status permintaan berdasarkan ID agar proses penyaluran jelas",
-      "Menu verifikasi nomor WhatsApp, rekening, dan akun relawan resmi",
+      "Formulir pengajuan bantuan sembako, makanan, dan kebutuhan mendesak",
+      "Pelacakan status permintaan berdasarkan ID pengajuan agar penyaluran jelas",
+      "Fitur verifikasi nomor WhatsApp, rekening, dan akun media sosial relawan resmi",
     ],
     techStack: ["Web Fullstack", "API Server", "Database", "Git"],
     githubUrl: "https://github.com/Hafidzrakha7/projectnasidarurat",
@@ -132,30 +132,30 @@ export const PROJECTS_DATA: ProjectItem[] = [
     id: "pawpie",
     name: "Pawpie",
     repoName: "pawpie",
-    category: "Website Petshop & Grooming",
-    description: "Website untuk memesan jadwal perawatan hewan peliharaan tanpa antre, memantau progres grooming secara langsung, dan berbelanja kebutuhan anabul.",
+    category: "Aplikasi Reservasi Petshop & Grooming",
+    description: "Aplikasi web untuk pemesanan jadwal perawatan hewan peliharaan tanpa antre, pemantauan progres layanan secara langsung, serta katalog belanja kebutuhan hewan.",
     image: asset("projects/pawpie.jpg"),
     highlights: [
-      "Pemesanan jadwal grooming dengan pilihan waktu agar tidak bentrok",
-      "Pantauan langsung progres hewan yang sedang dirawat di salon",
-      "Halaman belanja makanan dan camilan hewan dalam satu website",
+      "Sistem pemesanan slot jadwal grooming untuk mencegah bentrok antrean",
+      "Pemantauan progres perawatan hewan secara langsung selama layanan berlangsung",
+      "Katalog produk pakan dan perlengkapan hewan yang terintegrasi dalam satu layanan",
     ],
-    techStack: ["Web Fullstack", "Tailwind CSS", "Komponen UI", "Kelola Data"],
+    techStack: ["Web Fullstack", "Tailwind CSS", "Komponen UI", "Manajemen Data"],
     githubUrl: "https://github.com/Hafidzrakha7/Pawpie",
   },
   {
     id: "findit",
     name: "FindIt",
     repoName: "findit",
-    category: "Website Barang Hilang Kampus",
-    description: "Website untuk mahasiswa melaporkan barang hilang atau temuan di area kampus, lengkap dengan titik posko penitipan dan pemeriksaan bukti kepemilikan.",
+    category: "Aplikasi Pelaporan Barang Hilang Kampus",
+    description: "Aplikasi web bagi mahasiswa untuk melaporkan barang hilang atau temuan di lingkungan kampus, lengkap dengan titik posko penitipan dan alur verifikasi kepemilikan.",
     image: asset("projects/findit.jpg"),
     highlights: [
-      "Pencarian barang berdasarkan nama barang dan lokasi temuan di kampus",
-      "Informasi posko keamanan, lokasi serah terima, dan kontak petugas jaga",
-      "Alur pencocokan identitas agar barang kembali ke pemilik yang tepat",
+      "Pencarian laporan barang berdasarkan nama barang dan lokasi temuan di kampus",
+      "Informasi posko pengamanan, lokasi serah terima, serta kontak petugas jaga",
+      "Alur verifikasi identitas pemilik sebelum proses serah terima barang dilakukan",
     ],
-    techStack: ["React", "TypeScript", "Pencarian & Filter", "Tampilan Web"],
+    techStack: ["React", "TypeScript", "Pencarian & Filter", "Antarmuka Web"],
     githubUrl: "https://github.com/Hafidzrakha7/Tugas-FindIt",
   },
 ];
@@ -164,20 +164,20 @@ export const PROJECTS_DATA: ProjectItem[] = [
 // RINGKASAN & DAFTAR PENGALAMAN (Edit di sini)
 // ==========================================
 export const EXPERIENCE_INTRO =
-  "Pengalaman kerja dan keterlibatan tim yang pernah saya jalani.";
+  "Pengalaman kerja dan kontribusi tim yang pernah saya jalani.";
 
 export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
     id: "pengalaman-1",
     period: "2022–2024",
-    current: true,
+    current: false,
     title: "Staff Admin Data Entry",
     company: "Badan Nasional Penanggulangan Bencana (BNPB)",
-    summary: "Bertanggung jawab atas penginputan data, pengecekan kerja tim entry, serta perapian arsip data di bagian Biro Perencanaan untuk bahan laporan pimpinan.",
+    summary: "Bertanggung jawab atas penginputan data, pengawasan kualitas kerja tim entry, serta konsolidasi arsip data pada bagian Biro Perencanaan sebagai bahan laporan pimpinan.",
     points: [
-      "Mengawasi dan memeriksa proses penginputan data oleh tim agar tetap teliti dan tidak salah kelompok.",
-      "Mengumpulkan dan menyatukan data yang sebelumnya terpisah menjadi satu arsip rapi untuk dilaporkan ke Kasubag terkait.",
-      "Menyelesaikan perapian arsip data tahun 2002–2023 bersama tim dalam 4 bulan, lebih cepat dari target awal 6 bulan.",
+      "Mengawasi dan memeriksa proses penginputan data oleh tim guna menjaga ketelitian serta mencegah kesalahan pengelompokan.",
+      "Menghimpun dan menyatukan data yang tersebar menjadi satu arsip terstruktur untuk dilaporkan kepada Kasubag terkait.",
+      "Menyelesaikan pengelompokan arsip data periode 2002–2023 bersama tim dalam waktu 4 bulan, lebih cepat dari target awal 6 bulan.",
     ],
   },
 ];

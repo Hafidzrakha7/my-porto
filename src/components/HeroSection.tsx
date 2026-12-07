@@ -149,7 +149,7 @@ export const HeroSection: React.FC = () => {
   const primaryContent = (
     <>
       <p className="intro text-sm sm:text-base text-muted font-medium">
-        Mahasiswa Teknik Informatika, Universitas Pamulang
+        Mahasiswa Teknik Informatika (Semester 5 menuju 6) • Universitas Pamulang
       </p>
       <h1
         id="hero-title"
@@ -161,7 +161,7 @@ export const HeroSection: React.FC = () => {
         className="intro mt-6 text-base sm:text-lg leading-relaxed text-ink/90 max-w-lg"
         style={{ '--d': '280ms' } as React.CSSProperties}
       >
-        Saya membuat website dengan React dan TypeScript, memiliki dasar pengolahan data menggunakan Python, SQL, dan R, serta sedang belajar Golang untuk pengembangan sisi server.
+        Saya mengembangkan aplikasi web dengan React dan TypeScript, memiliki dasar pengolahan data menggunakan Python, SQL, dan R, serta sedang memperdalam Golang untuk pengembangan backend.
       </p>
       <div
         className="intro mt-8 flex flex-wrap items-center gap-3"
@@ -234,9 +234,9 @@ export const HeroSection: React.FC = () => {
                 }}
                 className="opacity-0 invisible will-change-[transform,opacity]"
               >
-                <p className="text-sm font-semibold text-accent">Yang biasa dikerjakan</p>
+                <p className="text-sm font-semibold text-accent">Bidang Fokus</p>
                 <h2 className="mt-2 font-display font-extrabold tracking-[-0.03em] leading-[1.02] text-[clamp(2.25rem,4.4vw,4rem)] text-ink">
-                  Website, Data &amp; Server
+                  Web, Data &amp; Backend
                 </h2>
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {HERO_STACK.map((tech) => (
@@ -266,15 +266,15 @@ export const HeroSection: React.FC = () => {
                     className="w-14 h-14 rounded-full object-cover object-top border border-ink/25"
                   />
                   <div>
-                    <p className="text-sm font-semibold text-accent">Semester 5 • Teknik Informatika</p>
+                    <p className="text-sm font-semibold text-accent">Semester 5 menuju 6 • Teknik Informatika</p>
                     <p className="text-xs text-muted">Universitas Pamulang</p>
                   </div>
                 </div>
                 <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.02] text-[clamp(2.1rem,4vw,3.5rem)] text-ink">
-                  Tampilan website, olah data, hingga sistem di belakangnya.
+                  Pengembangan web, pengolahan data, hingga sistem backend.
                 </h2>
                 <p className="mt-5 text-ink/85 leading-relaxed">
-                  Berawal dari kelas di RevoU dan DQLab, hingga membangun beberapa website nyata seperti Nasi Darurat, Pawpie, dan FindIt.
+                  Dari pengalaman kerja data di instansi dan proyek perkuliahan, saya telah membangun beberapa aplikasi web nyata seperti Nasi Darurat, Pawpie, dan FindIt.
                 </p>
                 <a
                   href="#projects"

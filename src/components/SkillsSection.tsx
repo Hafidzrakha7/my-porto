@@ -3,24 +3,24 @@ import { Reveal, SectionLayout } from './Reveal';
 
 const SKILL_GROUPS = [
   {
-    category: 'Tampilan Website',
-    description: 'Membuat tampilan web yang rapi dan nyaman digunakan di komputer maupun HP.',
+    category: 'Frontend & Web',
+    description: 'Membangun antarmuka website yang responsif, rapi, dan nyaman digunakan.',
     items: ['React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML & CSS', 'Vite'],
   },
   {
-    category: 'Sistem & Server',
-    description: 'Menghubungkan tampilan website dengan data dan alur kerja di belakang layar.',
-    items: ['Golang (Sedang dipelajari)', 'REST API', 'Node.js', 'Logika Program'],
+    category: 'Backend & Server',
+    description: 'Mengelola logika aplikasi, layanan API, serta proses di sisi server.',
+    items: ['Golang (Sedang dipelajari)', 'REST API', 'Node.js', 'Logika Pemrograman'],
   },
   {
     category: 'Pengolahan Data',
-    description: 'Merapikan data mentah dan mengolahnya agar lebih mudah dibaca.',
-    items: ['Python', 'Pandas & NumPy', 'R', 'Pembersihan Data', 'Analisis Data Dasar'],
+    description: 'Membersihkan, menyusun, dan menganalisis data agar siap digunakan.',
+    items: ['Python', 'Pandas & NumPy', 'R', 'Pembersihan Data', 'Analisis Data'],
   },
   {
-    category: 'Database & Alat Kerja',
-    description: 'Mengelola penyimpanan data serta mencatat setiap perubahan kode.',
-    items: ['PostgreSQL', 'MySQL', 'SQL Dasar', 'Git & GitHub', 'VS Code'],
+    category: 'Database & Tools',
+    description: 'Mengelola penyimpanan data relasional dan alur kerja pengembangan.',
+    items: ['PostgreSQL', 'MySQL', 'SQL', 'Git & GitHub', 'VS Code'],
   },
 ];
 

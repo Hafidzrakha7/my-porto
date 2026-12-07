@@ -148,7 +148,7 @@ export const ProjectsSection: React.FC<Props> = () => {
       className="py-16 sm:py-28"
       intro={
         <>
-          Beberapa aplikasi dan website yang pernah saya buat. Pilih salah satu untuk melihat tampilan dan penjelasannya, atau lihat langsung di{' '}
+          Kumpulan aplikasi dan website yang pernah saya bangun. Pilih salah satu proyek untuk melihat tampilan serta detail pengerjaannya, atau kunjungi{' '}
           <a
             href={`${PROFILE.github}`}
             target="_blank"
