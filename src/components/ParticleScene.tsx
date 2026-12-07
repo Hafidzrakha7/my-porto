@@ -1,14 +1,21 @@
 import React, { useEffect, useRef } from 'react';
 
-interface Particle {
-  angle: number;
-  radius: number;
+interface NetworkNode {
+  bx: number;
+  by: number;
+  bz: number;
+  phaseX: number;
+  phaseY: number;
+  phaseZ: number;
   speed: number;
-  tiltX: number;
-  tiltY: number;
-  size: number;
+  radius: number;
+  isHub: boolean;
   isGold: boolean;
-  layer: number;
+  sx: number;
+  sy: number;
+  scale: number;
+  depthAlpha: number;
+  energy: number;
 }
 
 interface Props {
@@ -27,7 +34,15 @@ export const ParticleScene: React.FC<Props> = ({
   onReady,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const pointerRef = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
+  const pointerRef = useRef({
+    nx: 0,
+    ny: 0,
+    tnx: 0,
+    tny: 0,
+    clientX: -9999,
+    clientY: -9999,
+    active: false,
+  });
   const pausedRef = useRef(paused);
 
   useEffect(() => {
@@ -40,21 +55,35 @@ export const ParticleScene: React.FC<Props> = ({
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
-    const particles: Particle[] = [];
-    const total = 360;
+    // Distribute 96 nodes inside an organic 3D ellipsoidal network cluster
+    const count = 96;
+    const nodes: NetworkNode[] = [];
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
-    for (let i = 0; i < total; i++) {
-      const ring = i % 3;
-      const baseRadius = ring === 0 ? 115 : ring === 1 ? 175 : 235;
-      particles.push({
-        angle: (i / total) * Math.PI * 2 + Math.random() * 0.5,
-        radius: baseRadius + (Math.random() - 0.5) * 24,
-        speed: (0.002 + Math.random() * 0.0028) * (ring === 1 ? -1 : 1),
-        tiltX: ring === 0 ? 0.38 : ring === 1 ? -0.45 : 0.18,
-        tiltY: ring === 0 ? 0.22 : ring === 1 ? 0.32 : -0.28,
-        size: 0.9 + Math.random() * 1.8,
-        isGold: Math.random() < 0.14,
-        layer: ring,
+    for (let i = 0; i < count; i++) {
+      const t = (i + 0.5) / count;
+      const phi = Math.acos(1 - 2 * t);
+      const theta = goldenAngle * i;
+      const radialShell = 0.48 + Math.random() * 0.58;
+      const r = 215 * radialShell;
+
+      const isHub = i % 9 === 0;
+      nodes.push({
+        bx: Math.sin(phi) * Math.cos(theta) * r * 1.12,
+        by: Math.cos(phi) * r * 0.92,
+        bz: Math.sin(phi) * Math.sin(theta) * r,
+        phaseX: Math.random() * Math.PI * 2,
+        phaseY: Math.random() * Math.PI * 2,
+        phaseZ: Math.random() * Math.PI * 2,
+        speed: 0.45 + Math.random() * 0.55,
+        radius: isHub ? 3.2 : 1.3 + Math.random() * 1.4,
+        isHub,
+        isGold: isHub || Math.random() < 0.16,
+        sx: 0,
+        sy: 0,
+        scale: 1,
+        depthAlpha: 0.6,
+        energy: 0,
       });
     }
 
@@ -74,10 +103,22 @@ export const ParticleScene: React.FC<Props> = ({
     window.addEventListener('resize', resize);
 
     const onPointerMove = (e: PointerEvent) => {
-      pointerRef.current.tx = (e.clientX / window.innerWidth - 0.5) * 0.45;
-      pointerRef.current.ty = (e.clientY / window.innerHeight - 0.5) * 0.45;
+      const rect = canvas.getBoundingClientRect();
+      pointerRef.current.clientX = e.clientX - rect.left;
+      pointerRef.current.clientY = e.clientY - rect.top;
+      pointerRef.current.tnx = (e.clientX / window.innerWidth - 0.5) * 0.55;
+      pointerRef.current.tny = (e.clientY / window.innerHeight - 0.5) * 0.55;
+      pointerRef.current.active = true;
     };
+
+    const onPointerLeave = () => {
+      pointerRef.current.active = false;
+      pointerRef.current.tnx = 0;
+      pointerRef.current.tny = 0;
+    };
+
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onPointerLeave);
 
     let raf = 0;
     let time = 0;
@@ -89,111 +130,191 @@ export const ParticleScene: React.FC<Props> = ({
       raf = requestAnimationFrame(render);
       if (!width || !height) return;
 
-      if (!pausedRef.current) {
-        time += 0.016;
-      }
-
       const ptr = pointerRef.current;
-      ptr.x += (ptr.tx - ptr.x) * 0.06;
-      ptr.y += (ptr.ty - ptr.y) * 0.06;
+      ptr.nx += (ptr.tnx - ptr.nx) * 0.06;
+      ptr.ny += (ptr.tny - ptr.ny) * 0.06;
 
-      // Inertial smoothing on scroll progress & scroll velocity
       smoothProgress += (progressRef.current - smoothProgress) * 0.1;
       smoothVelocity += (velocityRef.current - smoothVelocity) * 0.12;
       velocityRef.current *= 0.9;
 
       const p = smoothProgress;
-      const velBoost = Math.min(3.2, Math.abs(smoothVelocity) * 0.06);
+      const velBoost = Math.min(2.5, Math.abs(smoothVelocity) * 0.05);
+
+      if (!pausedRef.current) {
+        time += 0.012 * (1 + velBoost * 0.9);
+      }
+
       const pulseElapsed = (performance.now() - pulseRef.current) / 1000;
-      const pulseWave =
-        pulseElapsed >= 0 && pulseElapsed < 1.2
-          ? Math.sin((pulseElapsed / 1.2) * Math.PI)
-          : 0;
+      const isPulsing = pulseElapsed >= 0 && pulseElapsed < 1.5;
+      const pulseProgress = isPulsing ? pulseElapsed / 1.5 : 0;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      const cx = width >= 900 ? width * 0.68 : width * 0.5;
-      const cy = height * 0.52;
+      // Anchor center on the right half on desktop so Hero copy remains uncluttered
+      const cx = width >= 900 ? width * 0.67 : width * 0.5;
+      const cy = height * 0.5;
       const scaleFactor = Math.min(width, height) / 680;
-      const expand = 1 + p * 0.35 + pulseWave * 0.14 + velBoost * 0.03;
+      const expand = 1 + p * 0.36;
 
-      // Orbital guide rings
-      ctx.save();
-      ctx.translate(cx, cy);
-      [115, 175, 235].forEach((r, idx) => {
-        ctx.beginPath();
-        const rx = r * scaleFactor * expand;
-        const ry = rx * (0.42 + Math.abs(Math.sin(p * 1.4 + idx)) * 0.25);
-        ctx.ellipse(
-          0,
-          0,
-          rx,
-          ry,
-          (idx === 1 ? -0.42 : 0.34) + ptr.x * 0.35 + p * 0.2,
-          0,
-          Math.PI * 2
-        );
-        ctx.strokeStyle =
-          idx === 0
-            ? `rgba(226, 184, 115, ${0.18 + pulseWave * 0.25})`
-            : `rgba(185, 205, 245, ${0.12 + pulseWave * 0.2})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      });
-      ctx.restore();
-
-      // Core soft halo glow
-      const glowRadius = 180 * scaleFactor * expand;
-      const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, glowRadius);
-      glow.addColorStop(0, `rgba(185, 205, 245, ${0.14 + pulseWave * 0.18})`);
-      glow.addColorStop(0.5, 'rgba(185, 205, 245, 0.03)');
-      glow.addColorStop(1, 'transparent');
-      ctx.fillStyle = glow;
+      // Subtle core ambient radial glow behind the network
+      const coreGlow = ctx.createRadialGradient(cx, cy, 8, cx, cy, 250 * scaleFactor * expand);
+      coreGlow.addColorStop(0, 'rgba(185, 205, 245, 0.09)');
+      coreGlow.addColorStop(0.55, 'rgba(185, 205, 245, 0.02)');
+      coreGlow.addColorStop(1, 'transparent');
+      ctx.fillStyle = coreGlow;
       ctx.beginPath();
-      ctx.arc(cx, cy, glowRadius, 0, Math.PI * 2);
+      ctx.arc(cx, cy, 250 * scaleFactor * expand, 0, Math.PI * 2);
       ctx.fill();
 
-      // Projected 3D particles
-      for (let i = 0; i < particles.length; i++) {
-        const pt = particles[i];
-        if (!pausedRef.current) {
-          pt.angle += pt.speed * (1 + pulseWave * 2.5 + velBoost * 1.8);
+      // Rotation angles driven by steady orbit + pointer tilt + scroll depth
+      const rotY = time * 0.24 + ptr.nx * 0.85 + p * 1.15;
+      const rotX = 0.22 + ptr.ny * 0.75 + p * 0.35;
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+
+      // Project all nodes into 2D screen space
+      for (let i = 0; i < count; i++) {
+        const n = nodes[i];
+
+        const driftX = Math.sin(time * n.speed + n.phaseX) * 14;
+        const driftY = Math.cos(time * n.speed * 0.9 + n.phaseY) * 14;
+        const driftZ = Math.sin(time * n.speed * 0.75 + n.phaseZ) * 14;
+
+        const x0 = (n.bx + driftX) * scaleFactor * expand;
+        const y0 = (n.by + driftY) * scaleFactor * expand;
+        const z0 = (n.bz + driftZ) * scaleFactor * expand;
+
+        // Rotate around Y then X
+        const x1 = x0 * cosY + z0 * sinY;
+        const z1 = -x0 * sinY + z0 * cosY;
+        const y2 = y0 * cosX - z1 * sinX;
+        const z2 = y0 * sinX + z1 * cosX;
+
+        const persp = 680 / (680 + z2);
+        let sx = cx + x1 * persp;
+        let sy = cy + y2 * persp;
+
+        // Cursor magnetic attraction & highlight energy
+        let hoverEnergy = 0;
+        if (ptr.active) {
+          const dx = ptr.clientX - sx;
+          const dy = ptr.clientY - sy;
+          const dist = Math.hypot(dx, dy);
+          const attractRadius = 185 * scaleFactor;
+          if (dist < attractRadius && dist > 1) {
+            const pull = (1 - dist / attractRadius) * 0.14;
+            sx += dx * pull;
+            sy += dy * pull;
+            hoverEnergy = 1 - dist / attractRadius;
+          }
         }
 
-        const r = pt.radius * scaleFactor * expand;
-        const a = pt.angle + p * (pt.layer === 1 ? -1.1 : 1.1);
+        // Click shockwave highlight ring
+        let pulseBoost = 0;
+        if (isPulsing) {
+          const waveR = pulseProgress * 320 * scaleFactor;
+          const distFromCenter = Math.hypot(sx - cx, sy - cy);
+          const waveBand = Math.max(0, 1 - Math.abs(distFromCenter - waveR) / (65 * scaleFactor));
+          pulseBoost = waveBand * (1 - pulseProgress);
+        }
 
-        const x0 = Math.cos(a) * r;
-        const y0 = Math.sin(a) * r * 0.45;
-        const z0 = Math.sin(a) * r * 0.6;
-
-        const tiltA = pt.tiltX + ptr.y + p * 0.32;
-        const tiltB = pt.tiltY + ptr.x;
-
-        const y1 = y0 * Math.cos(tiltA) - z0 * Math.sin(tiltA);
-        const z1 = y0 * Math.sin(tiltA) + z0 * Math.cos(tiltA);
-        const x2 = x0 * Math.cos(tiltB) + z1 * Math.sin(tiltB);
-        const z2 = -x0 * Math.sin(tiltB) + z1 * Math.cos(tiltB);
-
-        const perspective = 650 / (650 + z2);
-        const sx = cx + x2 * perspective;
-        const sy = cy + y1 * perspective;
-
-        const alpha = Math.min(1, Math.max(0.15, (perspective - 0.55) * 1.15 + pulseWave * 0.25));
-        ctx.fillStyle = pt.isGold
-          ? `rgba(226, 184, 115, ${alpha})`
-          : `rgba(185, 205, 245, ${alpha})`;
-
-        ctx.beginPath();
-        ctx.arc(sx, sy, pt.size * perspective * (1 + pulseWave * 0.25), 0, Math.PI * 2);
-        ctx.fill();
+        n.sx = sx;
+        n.sy = sy;
+        n.scale = persp;
+        n.depthAlpha = Math.min(1, Math.max(0.18, (persp - 0.55) * 1.15));
+        n.energy = Math.min(1, hoverEnergy * 0.9 + pulseBoost);
       }
 
-      ctx.fillStyle = `rgba(233, 236, 241, ${0.55 + Math.sin(time * 2) * 0.2})`;
-      ctx.beginPath();
-      ctx.arc(cx, cy, 3 * scaleFactor, 0, Math.PI * 2);
-      ctx.fill();
+      // Draw expanding click wave ring
+      if (isPulsing) {
+        const waveR = pulseProgress * 320 * scaleFactor;
+        ctx.beginPath();
+        ctx.arc(cx, cy, waveR, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(185, 205, 245, ${(1 - pulseProgress) * 0.35})`;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+
+      // Draw network edges between nearby nodes
+      const maxEdgeDist = 108 * scaleFactor * (1 + p * 0.18);
+      const maxEdgeDistSq = maxEdgeDist * maxEdgeDist;
+
+      ctx.lineWidth = 0.85;
+      for (let i = 0; i < count; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < count; j++) {
+          const b = nodes[j];
+          const dx = a.sx - b.sx;
+          const dy = a.sy - b.sy;
+          const dSq = dx * dx + dy * dy;
+          if (dSq > maxEdgeDistSq) continue;
+
+          const distRatio = 1 - Math.sqrt(dSq) / maxEdgeDist;
+          const energyBoost = Math.max(a.energy, b.energy);
+          const alpha =
+            distRatio * Math.min(a.depthAlpha, b.depthAlpha) * (0.28 + energyBoost * 0.55);
+
+          if (alpha < 0.025) continue;
+
+          ctx.strokeStyle =
+            energyBoost > 0.35 && (a.isGold || b.isGold)
+              ? `rgba(226, 184, 115, ${alpha})`
+              : `rgba(185, 205, 245, ${alpha})`;
+          ctx.beginPath();
+          ctx.moveTo(a.sx, a.sy);
+          ctx.lineTo(b.sx, b.sy);
+          ctx.stroke();
+        }
+      }
+
+      // Draw interactive connection beams directly from cursor to closest nodes
+      if (ptr.active) {
+        const beamRadius = 175 * scaleFactor;
+        for (let i = 0; i < count; i++) {
+          const n = nodes[i];
+          const dx = ptr.clientX - n.sx;
+          const dy = ptr.clientY - n.sy;
+          const dist = Math.hypot(dx, dy);
+          if (dist < beamRadius) {
+            const strength = 1 - dist / beamRadius;
+            ctx.strokeStyle = n.isGold
+              ? `rgba(226, 184, 115, ${strength * 0.55})`
+              : `rgba(185, 205, 245, ${strength * 0.5})`;
+            ctx.lineWidth = 0.75 + strength * 0.85;
+            ctx.beginPath();
+            ctx.moveTo(ptr.clientX, ptr.clientY);
+            ctx.lineTo(n.sx, n.sy);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw network nodes on top of edges
+      for (let i = 0; i < count; i++) {
+        const n = nodes[i];
+        const alpha = Math.min(1, n.depthAlpha + n.energy * 0.45);
+        const r = n.radius * n.scale * (1 + n.energy * 0.55);
+
+        if (n.isHub || n.energy > 0.35) {
+          ctx.fillStyle = n.isGold
+            ? `rgba(226, 184, 115, ${alpha * 0.22})`
+            : `rgba(185, 205, 245, ${alpha * 0.22})`;
+          ctx.beginPath();
+          ctx.arc(n.sx, n.sy, r * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = n.isGold
+          ? `rgba(226, 184, 115, ${alpha})`
+          : `rgba(185, 205, 245, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(n.sx, n.sy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
     };
 
     render();
@@ -202,6 +323,7 @@ export const ParticleScene: React.FC<Props> = ({
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);
+      document.documentElement.removeEventListener('pointerleave', onPointerLeave);
     };
   }, [progressRef, velocityRef, pulseRef, onReady]);
 
